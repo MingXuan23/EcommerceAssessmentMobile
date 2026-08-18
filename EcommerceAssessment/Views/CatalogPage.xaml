@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:model="clr-namespace:EcommerceAssessment.Models"
+             x:Class="EcommerceAssessment.Views.CatalogPage"
+             Title="Categories Name"
+             >
+
+
+
+    <Grid RowDefinitions="Auto, *">
+
+        <!--header-->
+        <Grid ColumnDefinitions="*, Auto" Padding="15" Grid.Row="0">
+            <Border Grid.Column="0" HeightRequest="40">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10,10,10,10" />
+                </Border.StrokeShape>
+                <SearchBar Placeholder="Search" Text="{Binding SearchText}" VerticalOptions="Center" SearchCommand="{Binding SearchDataCommand}"/>
+            </Border>
+            <Grid Grid.Column="1" Margin="15,0,0,0" VerticalOptions="Center">
+                <ImageButton Source="cart.png" Command="{Binding GoToCartCommand}" WidthRequest="25" HeightRequest="25" Padding="5"/>
+                <Border BackgroundColor="Red" Padding="0" WidthRequest="20" HeightRequest="20" 
+            HorizontalOptions="End" VerticalOptions="Start" TranslationX="8" TranslationY="-8">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20,20,20,20" />
+                    </Border.StrokeShape>
+                    <Label Text="{Binding CartItemCount}" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!--list-->
+        <CollectionView ItemsSource="{Binding Products}" Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="15" RowDefinitions="Auto, Auto, Auto, 1, Auto" ColumnDefinitions="*, Auto" >
+
+                        <!-- SKU and Stock -->
+                        <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="5">
+                            <Label Text="{Binding Sku}" TextColor="Gray" FontSize="12"/>
+                            <Label Text="{Binding TotalStock, StringFormat='{0:0.##} in stock'}" TextColor="{Binding StockColor}" FontSize="12" FontAttributes="Bold"/>
+
+
+                        </HorizontalStackLayout>
+
+                        <!-- Name and Price -->
+                        <Label Grid.Row="1" Grid.Column="0" Text="{Binding Name}" TextColor="Black" FontAttributes="Bold" FontSize="14" Margin="0,2,0,0"/>
+                        <Label Grid.Row="2" Grid.Column="0" Text="{Binding Price, StringFormat='RM {0:0.00}'}" TextColor="Black" FontAttributes="Bold" FontSize="16" Margin="0,2,0,0"/>
+
+                        <!-- Product Image -->
+                        <Border Grid.Row="0" Grid.RowSpan="3" Grid.Column="1" WidthRequest="60" HeightRequest="60" BackgroundColor="#F0F0F0">
+                            <!-- Replace with actual image binding -->
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="5,5,5,5" />
+                            </Border.StrokeShape>
+                            <Image Source="{Binding ImageUrl}" Aspect="AspectFill"/>
+                        </Border>
+
+                        <!-- Separator -->
+                        <BoxView Grid.Row="3" Grid.ColumnSpan="2" HeightRequest="1" Color="#E0E0E0" Margin="0,15,0,10"/>
+
+                        <!-- Controls -->
+                        <HorizontalStackLayout Grid.Row="4" Grid.ColumnSpan="2" HorizontalOptions="End" >
+                            <!-- Unit Picker Outline -->
+                            <Border Padding="10,5" >
+                                <Picker ItemsSource="{Binding Options}" SelectedItem="{Binding SelectedUOM}" WidthRequest="80">
+
+                                </Picker>
+
+                            </Border>
+
+                            <!-- Quantity Stepper -->
+                            <Border>
+                                <HorizontalStackLayout>
+                                    <Button Text="−" Clicked="DecreaseButtonClicked" BindingContext="{Binding .}" BackgroundColor="Transparent" TextColor="Black" WidthRequest="35"/>
+                                    <Label Text="{Binding Quantity}" VerticalOptions="Center" HorizontalOptions="Center" WidthRequest="30" HorizontalTextAlignment="Center"/>
+                                    <Button Text="+" Clicked="IncreaseButtonClicked"  CommandParameter="{Binding .}" BackgroundColor="Transparent" TextColor="Black" WidthRequest="35"/>
+                                </HorizontalStackLayout>
+                            </Border>
+
+
+                            <Button Text="+" FontSize="25" Padding="0" Clicked="AddtoCartButton_Clicked" WidthRequest="35" CornerRadius="50" HeightRequest="35" BackgroundColor="CornflowerBlue"/>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+           
+        </CollectionView>
+
+
+    </Grid>
+
+
+</ContentPage>
